@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Toán - Luxe Jewelry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Luxe <span>Jewelry</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="products.html">Sản phẩm</a></li>
+                <li><a href="about.html">Về chúng tôi</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <div class="account-menu">
+                <a href="#" id="account-btn" class="action-link">👤 Tài khoản</a>
+                <div id="account-dropdown" class="dropdown-menu" style="display: none;">
+                    <a href="personal-info.html" class="dropdown-item">👨‍💼 Hồ sơ cá nhân</a>
+                    <a href="#" id="logout-menu-item" class="dropdown-item" style="display: none; color: #dc3545;">🚪 Đăng xuất</a>
+                </div>
+            </div>
+            <a href="cart.html" class="action-link">🛒 Giỏ hàng (<span id="cart-count">0</span>)</a>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="checkout-container">
+            <!-- Progress Steps -->
+            <div class="checkout-steps">
+                <div class="step active">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Thông Tin Giao Hàng</div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Phương Thức Thanh Toán</div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Xác Nhận Đơn</div>
+                </div>
+            </div>
+
+            <div class="checkout-content">
+                <div class="checkout-main">
+                    <h2>Thông Tin Giao Hàng</h2>
+                    <form id="checkout-form" autocomplete="off">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullname">Họ và tên *</label>
+                                <input type="text" id="fullname" name="fullname" autocomplete="off" required>
+                                <small class="error-message" id="fullname-error"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Số điện thoại *</label>
+                                <input type="tel" id="phone" name="phone" placeholder="0123456789" autocomplete="off" required>
+                                <small class="error-message" id="phone-error"></small>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" autocomplete="off" required>
+                            <small class="error-message" id="email-error"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Địa chỉ giao hàng *</label>
+                            <textarea id="address" name="address" rows="3" placeholder="Số nhà, đường, quận, tỉnh" autocomplete="off" required></textarea>
+                            <small class="error-message" id="address-error"></small>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="province">Tỉnh/Thành phố *</label>
+                                <input type="text" id="province" name="province" autocomplete="off" required>
+                                <small class="error-message" id="province-error"></small>
+                            </div>
+                            <div class="form-group">
+                                <label for="district">Quận/Huyện *</label>
+                                <input type="text" id="district" name="district" autocomplete="off" required>
+                                <small class="error-message" id="district-error"></small>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="shipping-method">Phương thức giao hàng *</label>
+                            <select id="shipping-method" name="shipping-method" required>
+                                <option value="">-- Chọn phương thức --</option>
+                                <option value="standard">Giao hàng tiêu chuẩn (3-5 ngày) - Miễn phí</option>
+                                <option value="express">Giao hàng nhanh (1-2 ngày) - 50.000đ</option>
+                                <option value="overnight">Giao hàng overnight (Hôm nay/Ngày mai) - 100.000đ</option>
+                            </select>
+                            <small class="error-message" id="shipping-error"></small>
+                        </div>
+
+                        <div class="form-group checkbox">
+                            <input type="checkbox" id="same-as-profile" name="same-as-profile">
+                            <label for="same-as-profile">Lấy từ thông tin cá nhân của tôi</label>
+                        </div>
+
+                        <div class="checkout-actions">
+                            <a href="cart.html" class="btn-secondary">← Quay lại giỏ hàng</a>
+                            <button type="submit" class="form-btn">Tiếp tục → Thanh toán</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="checkout-sidebar">
+                    <h3>Tóm Tắt Đơn Hàng</h3>
+                    <div id="order-summary" class="order-summary">
+                        <!-- Order items sẽ được JS chèn vào -->
+                    </div>
+                    <div class="order-total">
+                        <div class="total-row">
+                            <span>Tạm tính:</span>
+                            <span id="subtotal">0đ</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Phí vận chuyển:</span>
+                            <span id="shipping-fee">0đ</span>
+                        </div>
+                        <div class="total-row final">
+                            <span>Tổng cộng:</span>
+                            <span id="final-total">0đ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Luxe Jewelry. Tất cả các quyền được bảo lưu.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCheckoutData();
+            setupCheckoutForm();
+        });
+
+        function loadCheckoutData() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const summaryDiv = document.getElementById('order-summary');
+            let subtotal = 0;
+
+            summaryDiv.innerHTML = '';
+
+            cart.forEach(item => {
+                subtotal += item.price * item.quantity;
+                
+                const itemEl = document.createElement('div');
+                itemEl.className = 'summary-item';
+                itemEl.innerHTML = `
+                    <div class="summary-item-info">
+                        <span class="item-name">${item.name}</span>
+                        <span class="item-qty">x${item.quantity}</span>
+                    </div>
+                    <span class="item-price">${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(item.price * item.quantity)}</span>
+                `;
+                summaryDiv.appendChild(itemEl);
+            });
+
+            document.getElementById('subtotal').textContent = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(subtotal);
+            updateShippingFee();
+        }
+
+        function updateShippingFee() {
+            const method = document.getElementById('shipping-method').value;
+            const feeMap = {
+                'standard': 0,
+                'express': 50000,
+                'overnight': 100000
+            };
+            
+            const fee = feeMap[method] || 0;
+            const subtotal = parseInt(document.getElementById('subtotal').textContent.replace(/\D/g, ''));
+            const total = subtotal + fee;
+
+            document.getElementById('shipping-fee').textContent = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(fee);
+            document.getElementById('final-total').textContent = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(total);
+        }
+
+        function setupCheckoutForm() {
+            const form = document.getElementById('checkout-form');
+            const sameAsProfile = document.getElementById('same-as-profile');
+            const shippingMethod = document.getElementById('shipping-method');
+
+            shippingMethod.addEventListener('change', updateShippingFee);
+
+            sameAsProfile.addEventListener('change', () => {
+                if (sameAsProfile.checked) {
+                    const profileData = JSON.parse(localStorage.getItem('profileData')) || {};
+                    document.getElementById('fullname').value = profileData.name || '';
+                    document.getElementById('email').value = profileData.email || '';
+                    document.getElementById('phone').value = profileData.phone || '';
+                    document.getElementById('address').value = profileData.address || '';
+                }
+            });
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const data = {
+                    fullname: document.getElementById('fullname').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    address: document.getElementById('address').value,
+                    province: document.getElementById('province').value,
+                    district: document.getElementById('district').value,
+                    shippingMethod: document.getElementById('shipping-method').value
+                };
+
+                // Validation
+                let isValid = true;
+                const errorFields = ['fullname', 'email', 'phone', 'address', 'province', 'district', 'shipping'];
+
+                errorFields.forEach(field => {
+                    const errorEl = document.getElementById(`${field}-error`);
+                    if (errorEl) errorEl.textContent = '';
+                });
+
+                if (!data.fullname.trim()) {
+                    document.getElementById('fullname-error').textContent = 'Vui lòng nhập họ và tên';
+                    isValid = false;
+                }
+                if (!data.email.includes('@')) {
+                    document.getElementById('email-error').textContent = 'Email không hợp lệ';
+                    isValid = false;
+                }
+                if (!/^\d{10}$/.test(data.phone.replace(/\D/g, ''))) {
+                    document.getElementById('phone-error').textContent = 'Số điện thoại phải có 10 chữ số';
+                    isValid = false;
+                }
+                if (!data.address.trim()) {
+                    document.getElementById('address-error').textContent = 'Vui lòng nhập địa chỉ';
+                    isValid = false;
+                }
+
+                if (isValid) {
+                    localStorage.setItem('checkoutData', JSON.stringify(data));
+                    window.location.href = 'payment.html';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

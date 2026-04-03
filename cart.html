@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ Hàng - Luxe Jewelry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Luxe <span>Jewelry</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="products.html">Sản phẩm</a></li>
+                <li><a href="about.html">Về chúng tôi</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <div class="account-menu">
+                <a href="#" id="account-btn" class="action-link">👤 Tài khoản</a>
+                <div id="account-dropdown" class="dropdown-menu" style="display: none;">
+                    <a href="personal-info.html" class="dropdown-item">👨‍💼 Hồ sơ cá nhân</a>
+                    <a href="#" id="logout-menu-item" class="dropdown-item" style="display: none; color: #dc3545;">🚪 Đăng xuất</a>
+                </div>
+            </div>
+            <a href="cart.html" class="action-link">🛒 Giỏ hàng (<span id="cart-count">0</span>)</a>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="cart-details">
+            <h2>Giỏ Hàng Của Bạn</h2>
+            <div id="cart-items-container">
+                <!-- Các sản phẩm trong giỏ hàng sẽ được JS chèn vào đây -->
+            </div>
+            <div class="cart-summary-total" id="cart-summary-section" style="display: none;">
+                <p>Tổng cộng: <strong id="cart-total-price">0 VNĐ</strong></p>
+                <button class="btn" id="checkout-btn" onclick="goToCheckout()">Thanh toán</button>
+            </div>
+            <div id="cart-empty-message" style="display: block;">
+                <p>Giỏ hàng của bạn đang trống.</p>
+                <a href="products.html" class="btn">Tiếp tục mua sắm</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Luxe Jewelry. Tất cả các quyền được bảo lưu.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

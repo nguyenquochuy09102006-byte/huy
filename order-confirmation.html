@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xác Nhận Đơn Hàng - Luxe Jewelry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Luxe <span>Jewelry</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="products.html">Sản phẩm</a></li>
+                <li><a href="about.html">Về chúng tôi</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <div class="account-menu">
+                <a href="#" id="account-btn" class="action-link">👤 Tài khoản</a>
+                <div id="account-dropdown" class="dropdown-menu" style="display: none;">
+                    <a href="personal-info.html" class="dropdown-item">👨‍💼 Hồ sơ cá nhân</a>
+                    <a href="#" id="logout-menu-item" class="dropdown-item" style="display: none; color: #dc3545;">🚪 Đăng xuất</a>
+                </div>
+            </div>
+            <a href="cart.html" class="action-link">🛒 Giỏ hàng (<span id="cart-count">0</span>)</a>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="order-confirmation-container">
+            <!-- Progress Steps -->
+            <div class="checkout-steps">
+                <div class="step completed">
+                    <div class="step-number">✓</div>
+                    <div class="step-label">Thông Tin Giao Hàng</div>
+                </div>
+                <div class="step-connector completed"></div>
+                <div class="step completed">
+                    <div class="step-number">✓</div>
+                    <div class="step-label">Phương Thức Thanh Toán</div>
+                </div>
+                <div class="step-connector completed"></div>
+                <div class="step active">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Xác Nhận Đơn</div>
+                </div>
+            </div>
+
+            <div class="confirmation-content">
+                <!-- Success Message -->
+                <div class="success-message">
+                    <div class="success-icon">✓</div>
+                    <h2>Đơn Hàng Đã Được Xác Nhận!</h2>
+                    <p>Cảm ơn bạn đã đặt hàng. Chúng tôi sẽ sớm xác nhận và chuẩn bị giao hàng cho bạn.</p>
+                </div>
+
+                <!-- Order Details -->
+                <div class="confirmation-grid">
+                    <div class="confirmation-main">
+                        <!-- Order Number -->
+                        <div class="info-section">
+                            <h3>Mã Đơn Hàng</h3>
+                            <p class="order-number" id="order-number">LJ-20260402-000001</p>
+                        </div>
+
+                        <!-- Delivery Information -->
+                        <div class="info-section">
+                            <h3>Thông Tin Giao Hàng</h3>
+                            <div class="info-grid-2">
+                                <div>
+                                    <strong>Người nhận:</strong>
+                                    <p id="delivery-name">-</p>
+                                </div>
+                                <div>
+                                    <strong>Số điện thoại:</strong>
+                                    <p id="delivery-phone">-</p>
+                                </div>
+                            </div>
+                            <div>
+                                <strong>Địa chỉ giao hàng:</strong>
+                                <p id="delivery-address">-</p>
+                            </div>
+                        </div>
+
+                        <!-- Order Items -->
+                        <div class="info-section">
+                            <h3>Sản Phẩm Đã Đặt</h3>
+                            <div id="order-items" class="order-items-list">
+                                <!-- Items sẽ được JS chèn vào -->
+                            </div>
+                        </div>
+
+                        <!-- Payment Information -->
+                        <div class="info-section">
+                            <h3>Thông Tin Thanh Toán</h3>
+                            <div class="info-grid-2">
+                                <div>
+                                    <strong>Phương thức:</strong>
+                                    <p id="payment-method">-</p>
+                                </div>
+                                <div>
+                                    <strong>Giao hàng:</strong>
+                                    <p id="shipping-method">-</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Order Summary -->
+                        <div class="info-section">
+                            <h3>Tóm Tắt Đơn Hàng</h3>
+                            <div class="order-summary-table">
+                                <div class="summary-row">
+                                    <span>Tạm tính:</span>
+                                    <span id="final-subtotal">0đ</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Phí vận chuyển:</span>
+                                    <span id="final-shipping">0đ</span>
+                                </div>
+                                <div class="summary-row total">
+                                    <span>Tổng cộng:</span>
+                                    <span id="final-total">0đ</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Next Steps -->
+                        <div class="info-section">
+                            <h3>Bước Tiếp Theo</h3>
+                            <ol class="next-steps">
+                                <li>Bạn sẽ nhận được email xác nhận đơn hàng trong vòng 5 phút</li>
+                                <li>Chúng tôi sẽ chuẩn bị hàng trong 24 giờ</li>
+                                <li>Bạn sẽ nhận được thông tin vận chuyển khi hàng bắt đầu giao</li>
+                                <li>Hãy theo dõi đơn hàng qua email hoặc trên website</li>
+                            </ol>
+                        </div>
+
+                        <!-- Contact Support -->
+                        <div class="info-section">
+                            <h3>Cần Trợ Giúp?</h3>
+                            <p>Nếu bạn có bất kỳ câu hỏi nào về đơn hàng, vui lòng liên hệ:</p>
+                            <p><strong>Email:</strong> support@luxejewelry.com</p>
+                            <p><strong>Hotline:</strong> 0123 456 789</p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions Sidebar -->
+                    <div class="confirmation-sidebar">
+                        <div class="action-card">
+                            <h4>📧 Email Xác Nhận</h4>
+                            <p>Một email xác nhận đã được gửi đến:</p>
+                            <p class="email" id="confirmation-email">-</p>
+                        </div>
+
+                        <div class="action-card">
+                            <h4>📦 Theo Dõi Đơn</h4>
+                            <p>Bạn có thể theo dõi đơn hàng qua:</p>
+                            <a href="#" class="btn-link">Trang Đơn Hàng Của Tôi →</a>
+                        </div>
+
+                        <div class="action-card">
+                            <h4>🛍️ Tiếp Tục Mua Sắm</h4>
+                            <p>Khám phá thêm sản phẩm khác:</p>
+                            <a href="products.html" class="btn-link">Xem Tất Cả Sản Phẩm →</a>
+                        </div>
+
+                        <div class="action-card">
+                            <h4>💎 Gợi Ý Cho Bạn</h4>
+                            <p>Dựa trên lệnh này, bạn có thể thích:</p>
+                            <a href="products.html" class="btn-link">Xem Gợi Ý →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="confirmation-actions">
+                    <a href="index.html" class="form-btn">Quay Về Trang Chủ</a>
+                    <a href="products.html" class="form-btn-secondary">Tiếp Tục Mua Sắm</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Luxe Jewelry. Tất cả các quyền được bảo lưu.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadConfirmationData();
+            generateOrderNumber();
+        });
+
+        function generateOrderNumber() {
+            const date = new Date();
+            const dateStr = date.toISOString().slice(0, 10).replace(/-/g, '');
+            const random = Math.floor(Math.random() * 1000000).toString().padStart(6, '0');
+            const orderNumber = `LJ-${dateStr}-${random}`;
+            document.getElementById('order-number').textContent = orderNumber;
+            return orderNumber;
+        }
+
+        function loadConfirmationData() {
+            const checkout = JSON.parse(localStorage.getItem('checkoutData')) || {};
+            const payment = JSON.parse(localStorage.getItem('paymentData')) || {};
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            // Delivery Info
+            document.getElementById('delivery-name').textContent = checkout.fullname || '-';
+            document.getElementById('delivery-phone').textContent = checkout.phone || '-';
+            document.getElementById('delivery-address').textContent = checkout.address || '-';
+            document.getElementById('confirmation-email').textContent = checkout.email || '-';
+
+            // Order Items
+            const itemsDiv = document.getElementById('order-items');
+            let subtotal = 0;
+
+            itemsDiv.innerHTML = '';
+            cart.forEach(item => {
+                subtotal += item.price * item.quantity;
+                
+                const itemEl = document.createElement('div');
+                itemEl.className = 'order-item';
+                itemEl.innerHTML = `
+                    <div class="item-details">
+                        <h4>${item.name}</h4>
+                        <p>Số lượng: ${item.quantity}</p>
+                        <p>Giá: ${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(item.price)}/cái</p>
+                    </div>
+                    <div class="item-total">
+                        ${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(item.price * item.quantity)}
+                    </div>
+                `;
+                itemsDiv.appendChild(itemEl);
+            });
+
+            // Payment & Shipping
+            const paymentMap = {
+                'cod': 'Thanh toán khi nhận hàng (COD)',
+                'bank-transfer': 'Chuyển khoản ngân hàng',
+                'ewallet': 'Ví điện tử',
+                'credit-card': 'Thẻ tín dụng'
+            };
+
+            const shippingMap = {
+                'standard': 'Giao hàng tiêu chuẩn (3-5 ngày)',
+                'express': 'Giao hàng nhanh (1-2 ngày)',
+                'overnight': 'Giao hàng overnight'
+            };
+
+            document.getElementById('payment-method').textContent = paymentMap[payment.paymentMethod] || '-';
+            document.getElementById('shipping-method').textContent = shippingMap[checkout.shippingMethod] || '-';
+
+            // Calculate totals
+            const shippingFeeMap = {
+                'standard': 0,
+                'express': 50000,
+                'overnight': 100000
+            };
+
+            const shippingFee = shippingFeeMap[checkout.shippingMethod] || 0;
+            const total = subtotal + shippingFee;
+
+            document.getElementById('final-subtotal').textContent = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(subtotal);
+            document.getElementById('final-shipping').textContent = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(shippingFee);
+            document.getElementById('final-total').textContent = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(total);
+
+            // Clear cart after confirmation
+            setTimeout(() => {
+                localStorage.removeItem('cart');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sản Phẩm - Luxe Jewelry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Luxe <span>Jewelry</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="products.html" class="active">Sản phẩm</a></li>
+                <li><a href="about.html">Về chúng tôi</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <div class="account-menu">
+                <a href="#" id="account-btn" class="action-link">👤 Tài khoản</a>
+                <div id="account-dropdown" class="dropdown-menu" style="display: none;">
+                    <a href="personal-info.html" class="dropdown-item">👨‍💼 Hồ sơ cá nhân</a>
+                    <a href="#" id="logout-menu-item" class="dropdown-item" style="display: none; color: #dc3545;">🚪 Đăng xuất</a>
+                </div>
+            </div>
+            <a href="cart.html" class="action-link">🛒 Giỏ hàng (<span id="cart-count">0</span>)</a>
+        </div>
+    </header>
+
+    <main style="min-height: 65vh;">
+        <section class="products">
+            <h2>Tất Cả Sản Phẩm</h2>
+            <div class="product-grid">
+                <!-- Sản phẩm 1 -->
+                <div class="product-card" data-id="1" data-name="Nhẫn Kim Cương Tinh Tế" data-price="15000000" data-image="https://images.unsplash.com/photo-1599643478514-4a410f062f43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60">
+                    <img src="https://images.unsplash.com/photo-1599643478514-4a410f062f43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Nhẫn Kim Cương Tinh Tế">
+                    <h3>Nhẫn Kim Cương Tinh Tế</h3>
+                    <p class="price">15,000,000 VNĐ</p>
+                    <button class="add-to-cart">Thêm vào giỏ</button>
+                </div>
+                <!-- Sản phẩm 2 -->
+                <div class="product-card" data-id="2" data-name="Dây Chuyền Vàng 18K" data-price="8500000" data-image="https://images.unsplash.com/photo-1599643478514-4a410f062f43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60">
+                    <img src="https://images.unsplash.com/photo-1599643478514-4a410f062f43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Dây Chuyền Vàng 18K">
+                    <h3>Dây Chuyền Vàng 18K</h3>
+                    <p class="price">8,500,000 VNĐ</p>
+                    <button class="add-to-cart">Thêm vào giỏ</button>
+                </div>
+                <!-- Sản phẩm 3 -->
+                <div class="product-card" data-id="3" data-name="Hoa Tai Ngọc Trai Trắng" data-price="4200000" data-image="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60">
+                    <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Hoa Tai Ngọc Trai Trắng">
+                    <h3>Hoa Tai Ngọc Trai Trắng</h3>
+                    <p class="price">4,200,000 VNĐ</p>
+                    <button class="add-to-cart">Thêm vào giỏ</button>
+                </div>
+                <!-- Sản phẩm 4 -->
+                <div class="product-card" data-id="4" data-name="Lắc Tay Đính Đá Cao Cấp" data-price="2800000" data-image="https://images.unsplash.com/photo-1617038260897-41a189a4b1a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60">
+                    <img src="https://images.unsplash.com/photo-1617038260897-41a189a4b1a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Lắc Tay Đính Đá Cao Cấp">
+                    <h3>Lắc Tay Đính Đá Cao Cấp</h3>
+                    <p class="price">2,800,000 VNĐ</p>
+                    <button class="add-to-cart">Thêm vào giỏ</button>
+                </div>
+                <!-- Sản phẩm 5 -->
+                <div class="product-card" data-id="5" data-name="Vòng Cổ Bạc Chạm Khắc" data-price="3500000" data-image="https://images.unsplash.com/photo-1599643478514-4a410f062f43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60">
+                    <img src="https://images.unsplash.com/photo-1599643478514-4a410f062f43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Vòng Cổ Bạc Chạm Khắc">
+                    <h3>Vòng Cổ Bạc Chạm Khắc</h3>
+                    <p class="price">3,500,000 VNĐ</p>
+                    <button class="add-to-cart">Thêm vào giỏ</button>
+                </div>
+                <!-- Sản phẩm 6 -->
+                <div class="product-card" data-id="6" data-name="Nhẫn Vàng Hồng Đính Ruby" data-price="25000000" data-image="https://images.unsplash.com/photo-1599643478514-4a410f062f43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60">
+                    <img src="https://images.unsplash.com/photo-1599643478514-4a410f062f43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Nhẫn Vàng Hồng Đính Ruby">
+                    <h3>Nhẫn Vàng Hồng Đính Ruby</h3>
+                    <p class="price">25,000,000 VNĐ</p>
+                    <button class="add-to-cart">Thêm vào giỏ</button>
+                </div>
+                <!-- Sản phẩm 7 -->
+                <div class="product-card" data-id="7" data-name="Bông Tai Dáng Dài Pha Lê" data-price="2100000" data-image="https://images.unsplash.com/photo-1611652032999-2a1f5c21a12a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60">
+                    <img src="https://images.unsplash.com/photo-1611652032999-2a1f5c21a12a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Bông Tai Dáng Dài Pha Lê">
+                    <h3>Bông Tai Dáng Dài Pha Lê</h3>
+                    <p class="price">2,100,000 VNĐ</p>
+                    <button class="add-to-cart">Thêm vào giỏ</button>
+                </div>
+                <!-- Sản phẩm 8 -->
+                <div class="product-card" data-id="8" data-name="Lắc Chân Bạc Mảnh Mai" data-price="1500000" data-image="https://images.unsplash.com/photo-1627293585899-992527f154a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60">
+                    <img src="https://images.unsplash.com/photo-1627293585899-992527f154a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Lắc Chân Bạc Mảnh Mai">
+                    <h3>Lắc Chân Bạc Mảnh Mai</h3>
+                    <p class="price">1,500,000 VNĐ</p>
+                    <button class="add-to-cart">Thêm vào giỏ</button>
+                </div>
+                <!-- Sản phẩm 9 -->
+                <div class="product-card" data-id="9" data-name="Dây Chuyền Mặt Đá Sapphire" data-price="18900000" data-image="https://images.unsplash.com/photo-1599643478514-4a410f062f43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60">
+                    <img src="https://images.unsplash.com/photo-1599643478514-4a410f062f43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Dây Chuyền Mặt Đá Sapphire">
+                    <h3>Dây Chuyền Mặt Đá Sapphire</h3>
+                    <p class="price">18,900,000 VNĐ</p>
+                    <button class="add-to-cart">Thêm vào giỏ</button>
+                </div>
+                <!-- Sản phẩm 10 -->
+                <div class="product-card" data-id="10" data-name="Nhẫn Cưới Bạch Kim Đôi" data-price="32000000" data-image="https://images.unsplash.com/photo-1610171337869-f3c6f4b633f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60">
+                    <img src="https://images.unsplash.com/photo-1610171337869-f3c6f4b633f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Nhẫn Cưới Bạch Kim Đôi">
+                    <h3>Nhẫn Cưới Bạch Kim Đôi</h3>
+                    <p class="price">32,000,000 VNĐ</p>
+                    <button class="add-to-cart">Thêm vào giỏ</button>
+                </div>
+                <!-- Sản phẩm 11 -->
+                <div class="product-card" data-id="11" data-name="Vòng Tay Vàng Trắng Tinh Xảo" data-price="12500000" data-image="https://images.unsplash.com/photo-1599643478514-4a410f062f43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60">
+                    <img src="https://images.unsplash.com/photo-1599643478514-4a410f062f43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Vòng Tay Vàng Trắng Tinh Xảo">
+                    <h3>Vòng Tay Vàng Trắng Tinh Xảo</h3>
+                    <p class="price">12,500,000 VNĐ</p>
+                    <button class="add-to-cart">Thêm vào giỏ</button>
+                </div>
+                <!-- Sản phẩm 12 -->
+                <div class="product-card" data-id="12" data-name="Hoa Tai Đính Thạch Anh Tím" data-price="3800000" data-image="https://images.unsplash.com/photo-1613515833214-a14b58a38b87?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60">
+                    <img src="https://images.unsplash.com/photo-1613515833214-a14b58a38b87?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Hoa Tai Đính Thạch Anh Tím">
+                    <h3>Hoa Tai Đính Thạch Anh Tím</h3>
+                    <p class="price">3,800,000 VNĐ</p>
+                    <button class="add-to-cart">Thêm vào giỏ</button>
+                </div>
+                <!-- Sản phẩm 13 -->
+                <div class="product-card" data-id="13" data-name="Dây Chuyền Choker Ngọc Trai Đen" data-price="9800000" data-image="https://images.unsplash.com/photo-1588444968576-f7b2b11b28b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60">
+                    <img src="https://images.unsplash.com/photo-1588444968576-f7b2b11b28b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Dây Chuyền Choker Ngọc Trai Đen">
+                    <h3>Dây Chuyền Choker Ngọc Trai Đen</h3>
+                    <p class="price">9,800,000 VNĐ</p>
+                    <button class="add-to-cart">Thêm vào giỏ</button>
+                </div>
+                <!-- Sản phẩm 14 -->
+                <div class="product-card" data-id="14" data-name="Nhẫn Bạc Nam Họa Tiết Cổ Điển" data-price="2950000" data-image="https://images.unsplash.com/photo-1599643478514-4a410f062f43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60">
+                    <img src="https://images.unsplash.com/photo-1599643478514-4a410f062f43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Nhẫn Bạc Nam Họa Tiết Cổ Điển">
+                    <h3>Nhẫn Bạc Nam Họa Tiết Cổ Điển</h3>
+                    <p class="price">2,950,000 VNĐ</p>
+                    <button class="add-to-cart">Thêm vào giỏ</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Luxe Jewelry. Tất cả các quyền được bảo lưu.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Ký - Luxe Jewelry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Luxe <span>Jewelry</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="products.html">Sản phẩm</a></li>
+                <li><a href="about.html">Về chúng tôi</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <div class="account-menu">
+                <a href="#" id="account-btn" class="action-link">👤 Tài khoản</a>
+                <div id="account-dropdown" class="dropdown-menu" style="display: none;">
+                    <a href="personal-info.html" class="dropdown-item">👨‍💼 Hồ sơ cá nhân</a>
+                    <a href="#" id="logout-menu-item" class="dropdown-item" style="display: none; color: #dc3545;">🚪 Đăng xuất</a>
+                </div>
+            </div>
+            <a href="cart.html" class="action-link">🛒 Giỏ hàng (<span id="cart-count">0</span>)</a>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="form-container">
+            <h2>Tạo Tài Khoản</h2>
+            <form id="register-form" autocomplete="off">
+                <div class="form-group">
+                    <label for="fullname">Họ và tên</label>
+                    <input type="text" id="fullname" name="fullname" autocomplete="off" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" autocomplete="off" required>
+                    <small class="error-message" id="email-error"></small>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Số điện thoại</label>
+                    <input type="tel" id="phone" name="phone" placeholder="0123456789" autocomplete="off" required>
+                    <small class="error-message" id="phone-error"></small>
+                </div>
+                <div class="form-group">
+                    <label for="password">Mật khẩu</label>
+                    <input type="password" id="password" name="password" autocomplete="new-password" required>
+                    <small class="error-message" id="password-error"></small>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Nhập lại mật khẩu</label>
+                    <input type="password" id="confirm-password" name="confirm-password" autocomplete="new-password" required>
+                    <small class="error-message" id="confirm-error"></small>
+                </div>
+                <button type="submit" class="form-btn">Đăng Ký</button>
+                <div class="form-link">
+                    <p>Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Luxe Jewelry. Tất cả các quyền được bảo lưu.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

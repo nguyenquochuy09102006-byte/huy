@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phương Thức Thanh Toán - Luxe Jewelry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Luxe <span>Jewelry</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="products.html">Sản phẩm</a></li>
+                <li><a href="about.html">Về chúng tôi</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <div class="account-menu">
+                <a href="#" id="account-btn" class="action-link">👤 Tài khoản</a>
+                <div id="account-dropdown" class="dropdown-menu" style="display: none;">
+                    <a href="personal-info.html" class="dropdown-item">👨‍💼 Hồ sơ cá nhân</a>
+                    <a href="#" id="logout-menu-item" class="dropdown-item" style="display: none; color: #dc3545;">🚪 Đăng xuất</a>
+                </div>
+            </div>
+            <a href="cart.html" class="action-link">🛒 Giỏ hàng (<span id="cart-count">0</span>)</a>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="checkout-container">
+            <!-- Progress Steps -->
+            <div class="checkout-steps">
+                <div class="step completed">
+                    <div class="step-number">✓</div>
+                    <div class="step-label">Thông Tin Giao Hàng</div>
+                </div>
+                <div class="step-connector completed"></div>
+                <div class="step active">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Phương Thức Thanh Toán</div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Xác Nhận Đơn</div>
+                </div>
+            </div>
+
+            <div class="checkout-content">
+                <div class="checkout-main">
+                    <h2>Chọn Phương Thức Thanh Toán</h2>
+                    <form id="payment-form" autocomplete="off">
+                        <div class="payment-methods">
+                            <!-- COD -->
+                            <label class="payment-option">
+                                <input type="radio" name="payment-method" value="cod" checked>
+                                <div class="payment-box">
+                                    <div class="payment-icon">📦</div>
+                                    <div class="payment-info">
+                                        <h3>Thanh Toán Khi Nhận Hàng (COD)</h3>
+                                        <p>Thanh toán trực tiếp cho người giao hàng khi nhận được sản phẩm</p>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Bank Transfer -->
+                            <label class="payment-option">
+                                <input type="radio" name="payment-method" value="bank-transfer">
+                                <div class="payment-box">
+                                    <div class="payment-icon">🏦</div>
+                                    <div class="payment-info">
+                                        <h3>Chuyển Khoản Ngân Hàng</h3>
+                                        <p>Chuyển khoản trực tiếp vào tài khoản công ty (tương tự trong email xác nhận)</p>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- E-wallet -->
+                            <label class="payment-option">
+                                <input type="radio" name="payment-method" value="ewallet">
+                                <div class="payment-box">
+                                    <div class="payment-icon">📱</div>
+                                    <div class="payment-info">
+                                        <h3>Ví Điện Tử</h3>
+                                        <p>Thanh toán qua ZaloPay, Momo hoặc các ví điện tử khác</p>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Credit Card -->
+                            <label class="payment-option">
+                                <input type="radio" name="payment-method" value="credit-card">
+                                <div class="payment-box">
+                                    <div class="payment-icon">💳</div>
+                                    <div class="payment-info">
+                                        <h3>Thẻ Tín Dụng / Ghi Nợ</h3>
+                                        <p>Thanh toán qua thẻ Visa, MasterCard hoặc các thẻ quốc tế khác</p>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Bank Details (shown for bank-transfer) -->
+                        <div id="bank-details" class="payment-details" style="display: none;">
+                            <div class="details-box">
+                                <h4>Thông Tin Chuyển Khoản</h4>
+                                <p><strong>Ngân hàng:</strong> Vietcombank</p>
+                                <p><strong>Số tài khoản:</strong> 1234567890</p>
+                                <p><strong>Chủ tài khoản:</strong> Luxe Jewelry Co., Ltd</p>
+                                <p><strong>Nội dung:</strong> <span id="reference-code">LJ-[Mã đơn]</span></p>
+                            </div>
+                        </div>
+
+                        <!-- Installment Options -->
+                        <div class="form-group checkbox">
+                            <input type="checkbox" id="installment" name="installment">
+                            <label for="installment">Thanh toán trả góp 0% lãi suất (tối đa 12 tháng)</label>
+                            <small style="display: block; color: #666; margin-top: 5px;">Chỉ áp dụng cho thẻ tín dụng</small>
+                        </div>
+
+                        <div class="form-group" id="installment-options" style="display: none;">
+                            <label for="installment-months">Chọn số tháng thanh toán</label>
+                            <select id="installment-months" name="installment-months">
+                                <option value="3">3 tháng</option>
+                                <option value="6">6 tháng</option>
+                                <option value="12">12 tháng</option>
+                            </select>
+                        </div>
+
+                        <div class="checkout-actions">
+                            <a href="checkout.html" class="btn-secondary">← Quay lại</a>
+                            <button type="submit" class="form-btn">Tiếp tục → Xác Nhận Đơn</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="checkout-sidebar">
+                    <h3>Tóm Tắt Đơn Hàng</h3>
+                    <div id="order-summary" class="order-summary">
+                        <!-- Items sẽ được JS chèn vào -->
+                    </div>
+                    <div class="order-total">
+                        <div class="total-row">
+                            <span>Tạm tính:</span>
+                            <span id="subtotal">0đ</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Phí vận chuyển:</span>
+                            <span id="shipping-fee">0đ</span>
+                        </div>
+                        <div class="total-row final">
+                            <span>Tổng cộng:</span>
+                            <span id="final-total">0đ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Luxe Jewelry. Tất cả các quyền được bảo lưu.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadPaymentData();
+            setupPaymentForm();
+        });
+
+        function loadPaymentData() {
+            const checkout = JSON.parse(localStorage.getItem('checkoutData')) || {};
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const summaryDiv = document.getElementById('order-summary');
+            let subtotal = 0;
+
+            summaryDiv.innerHTML = '';
+
+            cart.forEach(item => {
+                subtotal += item.price * item.quantity;
+                
+                const itemEl = document.createElement('div');
+                itemEl.className = 'summary-item';
+                itemEl.innerHTML = `
+                    <div class="summary-item-info">
+                        <span class="item-name">${item.name}</span>
+                        <span class="item-qty">x${item.quantity}</span>
+                    </div>
+                    <span class="item-price">${new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(item.price * item.quantity)}</span>
+                `;
+                summaryDiv.appendChild(itemEl);
+            });
+
+            const shippingFeeMap = {
+                'standard': 0,
+                'express': 50000,
+                'overnight': 100000
+            };
+            
+            const shippingFee = shippingFeeMap[checkout.shippingMethod] || 0;
+            const total = subtotal + shippingFee;
+
+            document.getElementById('subtotal').textContent = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(subtotal);
+            document.getElementById('shipping-fee').textContent = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(shippingFee);
+            document.getElementById('final-total').textContent = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(total);
+        }
+
+        function setupPaymentForm() {
+            const paymentRadios = document.querySelectorAll('input[name="payment-method"]');
+            const bankDetails = document.getElementById('bank-details');
+            const installmentCheckbox = document.getElementById('installment');
+            const installmentOptions = document.getElementById('installment-options');
+            const paymentForm = document.getElementById('payment-form');
+            const creditCardRadio = document.querySelector('input[value="credit-card"]');
+
+            paymentRadios.forEach(radio => {
+                radio.addEventListener('change', () => {
+                    if (radio.value === 'bank-transfer') {
+                        bankDetails.style.display = 'block';
+                    } else {
+                        bankDetails.style.display = 'none';
+                    }
+                });
+            });
+
+            installmentCheckbox.addEventListener('change', () => {
+                if (installmentCheckbox.checked) {
+                    if (!creditCardRadio.checked) {
+                        alert('Trả góp chỉ áp dụng cho thanh toán bằng thẻ tín dụng');
+                        installmentCheckbox.checked = false;
+                        return;
+                    }
+                    installmentOptions.style.display = 'block';
+                } else {
+                    installmentOptions.style.display = 'none';
+                }
+            });
+
+            paymentForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const paymentMethod = document.querySelector('input[name="payment-method"]:checked').value;
+                const paymentData = {
+                    paymentMethod: paymentMethod,
+                    hasInstallment: installmentCheckbox.checked,
+                    installmentMonths: document.getElementById('installment-months').value
+                };
+
+                localStorage.setItem('paymentData', JSON.stringify(paymentData));
+                window.location.href = 'order-confirmation.html';
+            });
+        }
+    </script>
+</body>
+</html>

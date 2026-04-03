@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông Tin Cá Nhân - Luxe Jewelry</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Luxe <span>Jewelry</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="products.html">Sản phẩm</a></li>
+                <li><a href="about.html">Về chúng tôi</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <div class="account-menu">
+                <a href="#" id="account-btn" class="action-link">👤 Tài khoản</a>
+                <div id="account-dropdown" class="dropdown-menu" style="display: none;">
+                    <a href="personal-info.html" class="dropdown-item">👨‍💼 Hồ sơ cá nhân</a>
+                    <a href="#" id="logout-menu-item" class="dropdown-item" style="display: none; color: #dc3545;">🚪 Đăng xuất</a>
+                </div>
+            </div>
+            <a href="cart.html" class="action-link">🛒 Giỏ hàng (<span id="cart-count">0</span>)</a>
+        </div>
+    </header>
+
+    <main class="page-content">
+        <div class="profile-container">
+            <div class="profile-sidebar">
+                <div class="profile-avatar">
+                    <div class="avatar-placeholder">👤</div>
+                </div>
+                <h2 id="profile-name">Người Dùng</h2>
+                <nav class="profile-menu">
+                    <a href="#" class="profile-menu-item active" data-section="personal">Thông Tin Cá Nhân</a>
+                    <a href="#" class="profile-menu-item" data-section="orders">Đơn Hàng</a>
+                    <a href="#" class="profile-menu-item" data-section="address">Địa Chỉ Giao Hàng</a>
+                    <a href="#" class="profile-menu-item" data-section="password">Đổi Mật Khẩu</a>
+                    <a href="#" class="profile-menu-item" data-section="logout">Đăng Xuất</a>
+                </nav>
+            </div>
+
+            <div class="profile-main">
+                <!-- Section Thông Tin Cá Nhân -->
+                <div class="profile-section" id="personal-section">
+                    <div class="section-header">
+                        <h3>Thông Tin Cá Nhân</h3>
+                        <button id="edit-btn" class="edit-btn">✏️ Chỉnh sửa</button>
+                    </div>
+
+                    <div id="profile-view" class="profile-view">
+                        <div class="info-row">
+                            <div class="info-group">
+                                <label>Họ và tên</label>
+                                <p id="display-name">-</p>
+                            </div>
+                            <div class="info-group">
+                                <label>Email</label>
+                                <p id="display-email">-</p>
+                            </div>
+                        </div>
+
+                        <div class="info-row">
+                            <div class="info-group">
+                                <label>Số điện thoại</label>
+                                <p id="display-phone">-</p>
+                            </div>
+                            <div class="info-group">
+                                <label>Giới tính</label>
+                                <p id="display-gender">-</p>
+                            </div>
+                        </div>
+
+                        <div class="info-row">
+                            <div class="info-group">
+                                <label>Ngày sinh</label>
+                                <p id="display-dob">-</p>
+                            </div>
+                            <div class="info-group">
+                                <label>Địa chỉ</label>
+                                <p id="display-address">-</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="profile-edit" class="profile-edit" style="display: none;">
+                        <form id="profile-form" autocomplete="off">
+                            <div class="edit-form-grid">
+                                <div class="form-group">
+                                    <label for="edit-name">Họ và tên</label>
+                                    <input type="text" id="edit-name" name="name" autocomplete="off" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="edit-email">Email</label>
+                                    <input type="email" id="edit-email" name="email" autocomplete="off" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="edit-phone">Số điện thoại</label>
+                                    <input type="tel" id="edit-phone" name="phone" placeholder="0123456789" autocomplete="off">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="edit-gender">Giới tính</label>
+                                    <select id="edit-gender" name="gender">
+                                        <option value="">Không chỉ định</option>
+                                        <option value="male">Nam</option>
+                                        <option value="female">Nữ</option>
+                                        <option value="other">Khác</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="edit-dob">Ngày sinh</label>
+                                    <input type="date" id="edit-dob" name="dob">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="edit-address">Địa chỉ</label>
+                                    <input type="text" id="edit-address" name="address" placeholder="Nhập địa chỉ" autocomplete="off">
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="form-btn">Lưu thay đổi</button>
+                                <button type="button" id="cancel-btn" class="form-btn-secondary">Hủy</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Section Đơn Hàng -->
+                <div class="profile-section" id="orders-section" style="display: none;">
+                    <div class="section-header">
+                        <h3>Đơn Hàng Của Tôi</h3>
+                    </div>
+
+                    <div class="orders-list" id="orders-list">
+                        <div class="empty-state">
+                            <p>Bạn chưa có đơn hàng nào</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Địa Chỉ Giao Hàng -->
+                <div class="profile-section" id="address-section" style="display: none;">
+                    <div class="section-header">
+                        <h3>Địa Chỉ Giao Hàng</h3>
+                        <button id="add-address-btn" class="edit-btn">➕ Thêm địa chỉ</button>
+                    </div>
+
+                    <div class="addresses-list" id="addresses-list">
+                        <div class="address-item" id="default-address">
+                            <div class="address-header">
+                                <span class="address-label">Địa chỉ mặc định</span>
+                            </div>
+                            <p class="address-text" id="default-address-text">90/8</p>
+                            <div class="address-actions">
+                                <button class="edit-address-btn">✏️ Chỉnh sửa</button>
+                                <button class="delete-address-btn" style="display: none;">🗑️ Xóa</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="add-address-form" class="address-form" style="display: none;">
+                        <h4>Thêm địa chỉ mới</h4>
+                        <form id="address-form-element" autocomplete="off">
+                            <div class="form-group">
+                                <label for="new-address">Địa chỉ</label>
+                                <input type="text" id="new-address" name="address" placeholder="Nhập địa chỉ" autocomplete="off" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="address-phone">Số điện thoại</label>
+                                <input type="tel" id="address-phone" name="phone" placeholder="0123456789" autocomplete="off" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="address-name">Tên người nhận</label>
+                                <input type="text" id="address-name" name="name" placeholder="Nhập tên người nhận" autocomplete="off" required>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="form-btn">Lưu địa chỉ</button>
+                                <button type="button" id="cancel-address-btn" class="form-btn-secondary">Hủy</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Section Đổi Mật Khẩu -->
+                <div class="profile-section" id="password-section" style="display: none;">
+                    <div class="section-header">
+                        <h3>Đổi Mật Khẩu</h3>
+                    </div>
+
+                    <form id="password-form" class="password-form" autocomplete="off">
+                        <div class="form-group">
+                            <label for="old-password">Mật khẩu hiện tại</label>
+                            <input type="password" id="old-password" name="old-password" placeholder="Nhập mật khẩu hiện tại" autocomplete="current-password" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="new-password">Mật khẩu mới</label>
+                            <input type="password" id="new-password" name="new-password" placeholder="Nhập mật khẩu mới" autocomplete="new-password" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirm-password">Xác nhận mật khẩu mới</label>
+                            <input type="password" id="confirm-password" name="confirm-password" placeholder="Xác nhận mật khẩu mới" autocomplete="new-password" required>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="form-btn">Cập nhật mật khẩu</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Luxe Jewelry. Tất cả các quyền được bảo lưu.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Hàm khởi tạo trang thông tin cá nhân
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProfileData();
+            setupProfileHandlers();
+            setupMenuHandlers();
+            setupPasswordHandlers();
+            setupAddressHandlers();
+        });
+
+        function loadProfileData() {
+            const profileData = JSON.parse(localStorage.getItem('profileData')) || {
+                name: 'nguyễn văn a',
+                email: 'admin@gmail.com',
+                phone: '0906168770',
+                gender: 'male',
+                dob: '2006-10-09',
+                address: '90/8'
+            };
+
+            document.getElementById('profile-name').textContent = profileData.name;
+            document.getElementById('display-name').textContent = profileData.name || '-';
+            document.getElementById('display-email').textContent = profileData.email || '-';
+            document.getElementById('display-phone').textContent = profileData.phone || '-';
+            document.getElementById('display-gender').textContent = getGenderLabel(profileData.gender) || '-';
+            document.getElementById('display-dob').textContent = profileData.dob || '-';
+            document.getElementById('display-address').textContent = profileData.address || '-';
+
+            document.getElementById('edit-name').value = profileData.name;
+            document.getElementById('edit-email').value = profileData.email;
+            document.getElementById('edit-phone').value = profileData.phone;
+            document.getElementById('edit-gender').value = profileData.gender;
+            document.getElementById('edit-dob').value = profileData.dob;
+            document.getElementById('edit-address').value = profileData.address;
+        }
+
+        function getGenderLabel(value) {
+            const labels = {
+                'male': 'Nam',
+                'female': 'Nữ',
+                'other': 'Khác'
+            };
+            return labels[value] || '';
+        }
+
+        function setupProfileHandlers() {
+            const editBtn = document.getElementById('edit-btn');
+            const cancelBtn = document.getElementById('cancel-btn');
+            const profileForm = document.getElementById('profile-form');
+            const profileView = document.getElementById('profile-view');
+            const profileEdit = document.getElementById('profile-edit');
+
+            editBtn.addEventListener('click', () => {
+                profileView.style.display = 'none';
+                profileEdit.style.display = 'block';
+            });
+
+            cancelBtn.addEventListener('click', () => {
+                profileView.style.display = 'block';
+                profileEdit.style.display = 'none';
+                loadProfileData();
+            });
+
+            profileForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const profileData = {
+                    name: document.getElementById('edit-name').value,
+                    email: document.getElementById('edit-email').value,
+                    phone: document.getElementById('edit-phone').value,
+                    gender: document.getElementById('edit-gender').value,
+                    dob: document.getElementById('edit-dob').value,
+                    address: document.getElementById('edit-address').value
+                };
+
+                localStorage.setItem('profileData', JSON.stringify(profileData));
+                loadProfileData();
+                
+                profileView.style.display = 'block';
+                profileEdit.style.display = 'none';
+                
+                alert('Thông tin cá nhân đã được cập nhật!');
+            });
+        }
+
+        function setupMenuHandlers() {
+            const menuItems = document.querySelectorAll('.profile-menu-item');
+            
+            menuItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    const section = item.getAttribute('data-section');
+                    
+                    // Remove active class from all items
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    // Add active class to clicked item
+                    item.classList.add('active');
+                    
+                    // Hide all sections
+                    document.getElementById('personal-section').style.display = 'none';
+                    document.getElementById('password-section').style.display = 'none';
+                    document.getElementById('orders-section').style.display = 'none';
+                    document.getElementById('address-section').style.display = 'none';
+                    
+                    // Show selected section
+                    if (section === 'personal') {
+                        document.getElementById('personal-section').style.display = 'block';
+                    } else if (section === 'password') {
+                        document.getElementById('password-section').style.display = 'block';
+                    } else if (section === 'orders') {
+                        document.getElementById('orders-section').style.display = 'block';
+                        loadOrdersData();
+                    } else if (section === 'address') {
+                        document.getElementById('address-section').style.display = 'block';
+                        loadAddressesData();
+                    } else if (section === 'logout') {
+                        if (confirm('Bạn có chắc chắn muốn đăng xuất?')) {
+                            localStorage.removeItem('userLoggedIn');
+                            localStorage.removeItem('userName');
+                            window.location.href = 'login.html';
+                        }
+                    }
+                });
+            });
+        }
+
+        function setupPasswordHandlers() {
+            const passwordForm = document.getElementById('password-form');
+            
+            passwordForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const oldPassword = document.getElementById('old-password').value;
+                const newPassword = document.getElementById('new-password').value;
+                const confirmPassword = document.getElementById('confirm-password').value;
+                
+                // Validate passwords
+                if (newPassword.length < 6) {
+                    alert('Mật khẩu mới phải có ít nhất 6 ký tự!');
+                    return;
+                }
+                
+                if (newPassword !== confirmPassword) {
+                    alert('Mật khẩu xác nhận không trùng khớp!');
+                    return;
+                }
+                
+                if (oldPassword === newPassword) {
+                    alert('Mật khẩu mới phải khác với mật khẩu hiện tại!');
+                    return;
+                }
+                
+                // Get stored password
+                const storedPassword = localStorage.getItem('userPassword') || '123456';
+                
+                if (oldPassword !== storedPassword) {
+                    alert('Mật khẩu hiện tại không chính xác!');
+                    return;
+                }
+                
+                // Update password
+                localStorage.setItem('userPassword', newPassword);
+                
+                // Clear form
+                passwordForm.reset();
+                
+                alert('Mật khẩu đã được cập nhật thành công!');
+            });
+        }
+
+        function loadOrdersData() {
+            const orders = JSON.parse(localStorage.getItem('userOrders')) || [];
+            const ordersList = document.getElementById('orders-list');
+            
+            if (orders.length === 0) {
+                ordersList.innerHTML = `<div class="empty-state"><p>Bạn chưa có đơn hàng nào</p></div>`;
+                return;
+            }
+            
+            let html = '';
+            orders.forEach(order => {
+                html += `
+                    <div class="order-item">
+                        <div class="order-header">
+                            <span class="order-id">Đơn hàng #${order.id}</span>
+                            <span class="order-status status-${order.status}">${getOrderStatus(order.status)}</span>
+                        </div>
+                        <div class="order-details">
+                            <p><strong>Ngày đặt:</strong> ${order.date}</p>
+                            <p><strong>Tổng tiền:</strong> ${formatPrice(order.total)} VNĐ</p>
+                            <p><strong>Số lượng sản phẩm:</strong> ${order.items.length}</p>
+                        </div>
+                        <div class="order-items">
+                            ${order.items.map(item => `
+                                <div class="order-item-row">
+                                    <span>${item.name}</span>
+                                    <span>x${item.quantity}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            ordersList.innerHTML = html;
+        }
+
+        function getOrderStatus(status) {
+            const statuses = {
+                'pending': '⏳ Đang xử lý',
+                'confirmed': '✓ Đã xác nhận',
+                'shipped': '📦 Đang giao',
+                'delivered': '✔️ Đã giao',
+                'cancelled': '✗ Đã hủy'
+            };
+            return statuses[status] || status;
+        }
+
+        function formatPrice(price) {
+            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
+        function loadAddressesData() {
+            const addresses = JSON.parse(localStorage.getItem('userAddresses')) || [];
+            const addressesList = document.getElementById('addresses-list');
+            
+            let html = '';
+            if (addresses.length > 0) {
+                html = addresses.map((addr, index) => `
+                    <div class="address-item" data-index="${index}">
+                        <div class="address-header">
+                            <span class="address-label">${addr.isDefault ? 'Địa chỉ mặc định' : 'Địa chỉ khác'}</span>
+                        </div>
+                        <p class="address-name"><strong>${addr.name}</strong></p>
+                        <p class="address-text">${addr.address}</p>
+                        <p class="address-phone">Điện thoại: ${addr.phone}</p>
+                        <div class="address-actions">
+                            <button class="edit-address-btn" onclick="editAddress(${index})">✏️ Chỉnh sửa</button>
+                            <button class="delete-address-btn" onclick="deleteAddress(${index})" ${addresses.length === 1 ? 'style="display: none;"' : ''}>🗑️ Xóa</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            addressesList.innerHTML = html || '<div class="empty-state"><p>Bạn chưa có địa chỉ nào</p></div>';
+        }
+
+        function setupAddressHandlers() {
+            const addAddressBtn = document.getElementById('add-address-btn');
+            const cancelAddressBtn = document.getElementById('cancel-address-btn');
+            const addressForm = document.getElementById('address-form-element');
+            const addAddressForm = document.getElementById('add-address-form');
+            
+            addAddressBtn.addEventListener('click', () => {
+                addAddressForm.style.display = 'block';
+                addressForm.reset();
+            });
+            
+            cancelAddressBtn.addEventListener('click', () => {
+                addAddressForm.style.display = 'none';
+                addressForm.reset();
+            });
+            
+            addressForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const newAddress = {
+                    name: document.getElementById('address-name').value,
+                    address: document.getElementById('new-address').value,
+                    phone: document.getElementById('address-phone').value,
+                    isDefault: false
+                };
+                
+                let addresses = JSON.parse(localStorage.getItem('userAddresses')) || [];
+                addresses.push(newAddress);
+                localStorage.setItem('userAddresses', JSON.stringify(addresses));
+                
+                loadAddressesData();
+                addAddressForm.style.display = 'none';
+                addressForm.reset();
+                alert('Địa chỉ đã được thêm thành công!');
+            });
+        }
+
+        window.editAddress = function(index) {
+            alert('Chức năng chỉnh sửa sẽ được cập nhật sớm!');
+        }
+
+        window.deleteAddress = function(index) {
+            if (confirm('Bạn có chắc chắn muốn xóa địa chỉ này?')) {
+                let addresses = JSON.parse(localStorage.getItem('userAddresses')) || [];
+                addresses.splice(index, 1);
+                localStorage.setItem('userAddresses', JSON.stringify(addresses));
+                loadAddressesData();
+                alert('Địa chỉ đã được xóa!');
+            }
+        }
+    </script>
+</body>
+</html>

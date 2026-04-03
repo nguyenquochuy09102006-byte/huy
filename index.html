@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Jewelry - Hệ thống bán hàng trang sức</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Luxe <span>Jewelry</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Trang chủ</a></li>
+                <li><a href="products.html">Sản phẩm</a></li>
+                <li><a href="about.html">Về chúng tôi</a></li>
+                <li><a href="contact.html">Liên hệ</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <div class="account-menu">
+                <a href="#" id="account-btn" class="action-link">👤 Tài khoản</a>
+                <div id="account-dropdown" class="dropdown-menu" style="display: none;">
+                    <a href="personal-info.html" class="dropdown-item">👨‍💼 Hồ sơ cá nhân</a>
+                    <a href="#" id="logout-menu-item" class="dropdown-item" style="display: none; color: #dc3545;">🚪 Đăng xuất</a>
+                </div>
+            </div>
+            <a href="cart.html" class="action-link">🛒 Giỏ hàng (<span id="cart-count">0</span>)</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Tôn Vinh Vẻ Đẹp Sang Trọng</h1>
+            <p>Khám phá bộ sưu tập trang sức cao cấp được chế tác tinh xảo dành riêng cho bạn.</p>
+            <a href="products.html" class="btn">Mua sắm ngay</a>
+        </div>
+    </section>
+
+    <section id="products" class="products">
+        <h2>Sản Phẩm Nổi Bật</h2>
+        <div class="product-grid">
+            <!-- Sản phẩm 10 - Nhẫn Cưới (Giá cao nhất) -->
+            <div class="product-card" data-id="10" data-name="Nhẫn Cưới Bạch Kim Đôi" data-price="32000000" data-image="https://images.unsplash.com/photo-1610171337869-f3c6f4b633f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60">
+                <img src="https://images.unsplash.com/photo-1610171337869-f3c6f4b633f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Nhẫn Cưới Bạch Kim Đôi">
+                <h3>Nhẫn Cưới Bạch Kim Đôi</h3>
+                <p class="price">32,000,000 VNĐ</p>
+                <button class="add-to-cart">Thêm vào giỏ</button>
+            </div>
+            <!-- Sản phẩm 6 - Nhẫn Ruby -->
+            <div class="product-card" data-id="6" data-name="Nhẫn Vàng Hồng Đính Ruby" data-price="25000000" data-image="https://images.unsplash.com/photo-1598561025798-a0b86e43920a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60">
+                <img src="https://images.unsplash.com/photo-1598561025798-a0b86e43920a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Nhẫn Vàng Hồng Đính Ruby">
+                <h3>Nhẫn Vàng Hồng Đính Ruby</h3>
+                <p class="price">25,000,000 VNĐ</p>
+                <button class="add-to-cart">Thêm vào giỏ</button>
+            </div>
+            <!-- Sản phẩm 9 - Dây Chuyền Sapphire -->
+            <div class="product-card" data-id="9" data-name="Dây Chuyền Mặt Đá Sapphire" data-price="18900000" data-image="https://images.unsplash.com/photo-1599643478514-4a410f062f43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60">
+                <img src="https://images.unsplash.com/photo-1599643478514-4a410f062f43?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Dây Chuyền Mặt Đá Sapphire">
+                <h3>Dây Chuyền Mặt Đá Sapphire</h3>
+                <p class="price">18,900,000 VNĐ</p>
+                <button class="add-to-cart">Thêm vào giỏ</button>
+            </div>
+            <!-- Sản phẩm 1 - Nhẫn Kim Cương -->
+            <div class="product-card" data-id="1" data-name="Nhẫn Kim Cương Tinh Tế" data-price="15000000" data-image="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60">
+                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Nhẫn Kim Cương">
+                <h3>Nhẫn Kim Cương Tinh Tế</h3>
+                <p class="price">15,000,000 VNĐ</p>
+                <button class="add-to-cart">Thêm vào giỏ</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Luxe Jewelry. Tất cả các quyền được bảo lưu.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
